@@ -1,0 +1,39 @@
+# ===== 构建输出 =====
+# Gradle 输出目录是项目内的 build/（build.gradle: layout.buildDirectory = file('build/gradle')）
+/build/
+/.gradle/
+
+# ===== 本地调试残留 =====
+# 反编译对照、javap/cfr 中间产物、探针 jar，不参与构建
+/work/
+
+# ===== 冒烟测试产物（输入 TEST.jar / sd.xml 仍然入库）=====
+/demo/smoke/obf.jar
+/demo/smoke/obfuscation-log.xml
+
+# ===== 一次性快照（无脚本引用，产物已在 build/ 下重新生成）=====
+/baseline/
+
+# ===== IDE / agent 元数据 =====
+/.idea/
+/.codeartsdoer/
+/.vscode/
+
+# ===== 操作系统 / 编辑器噪音 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ===== JVM 崩溃与临时日志 =====
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+/javac.*.args
+
+# ===== 补丁残留 =====
+*.orig
+*.rej
+*.bak

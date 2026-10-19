@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.allatori</groupId>
+  <artifactId>allatori-rebuilt</artifactId>
+  <version>9.9-rebuilt</version>
+  <packaging>jar</packaging>
+  <name>Allatori Java Obfuscator (rebuilt from deobfuscated source)</name>
+
+  <!-- 本项目已选定 Gradle 为唯一权威构建系统（build.gradle + gradlew.bat）。
+       本 POM 只用于 IDE 导入（源码根、依赖、语言级别），不保证等价复现 Gradle 构建。
+       依赖来自项目内 lib/，编译桩来自项目内 stubs/。 -->
+
+  <properties>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <libs.dir>${project.basedir}/lib</libs.dir>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.ant</groupId>
+      <artifactId>ant</artifactId>
+      <version>1.9.16</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/ant-1.9.16.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.osgi</artifactId>
+      <version>3.15.100</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.osgi-3.15.100.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.core.commands</artifactId>
+      <version>3.9.800</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.core.commands-3.9.800.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.core.expressions</artifactId>
+      <version>3.6.800</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.core.expressions-3.6.800.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.core.resources</artifactId>
+      <version>3.13.800</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.core.resources-3.13.800.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.core.runtime</artifactId>
+      <version>3.17.100</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.core.runtime-3.17.100.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.core.jobs</artifactId>
+      <version>3.10.600</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.core.jobs-3.10.600.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.equinox.common</artifactId>
+      <version>3.10.600</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.equinox.common-3.10.600.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.equinox.registry</artifactId>
+      <version>3.8.600</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.equinox.registry-3.8.600.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.jdt</groupId>
+      <artifactId>org.eclipse.jdt.core</artifactId>
+      <version>3.19.0</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.jdt.core-3.19.0.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.jface</artifactId>
+      <version>3.19.0</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.jface-3.19.0.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.ui</artifactId>
+      <version>3.115.0</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.ui-3.115.0.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.ui.workbench</artifactId>
+      <version>3.112.100</version>
+      <scope>system</scope>
+      <systemPath>${libs.dir}/org.eclipse.ui.workbench-3.112.100.jar</systemPath>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>allatori</finalName>
+    <sourceDirectory>src/main/java</sourceDirectory>
+    <directory>${project.basedir}/build/maven-target</directory>
+    <!-- 上面的 directory 只放 classes 等中间物；jar 由 maven-jar-plugin 输出到 build/lib -->
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>add-stubs</id>
+            <phase>generate-sources</phase>
+            <goals><goal>add-source</goal></goals>
+            <configuration>
+              <sources>
+                <source>${project.basedir}/stubs</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <!-- 产物落到与 build.ps1 相同的位置：build/lib/allatori.jar -->
+          <outputDirectory>${project.basedir}/build/lib</outputDirectory>
+          <archive>
+            <manifest>
+              <mainClass>com.allatori.Obfuscate</mainClass>
+            </manifest>
+            <manifestEntries>
+              <Implementation-Title>Allatori Java Obfuscator</Implementation-Title>
+              <Implementation-Vendor>Smardec Inc.</Implementation-Vendor>
+              <Implementation-Version>9.9</Implementation-Version>
+              <Implementation-URL>http://www.allatori.com</Implementation-URL>
+              <Bundle-ManifestVersion>2</Bundle-ManifestVersion>
+              <Bundle-Name>Allatori Builder</Bundle-Name>
+              <Bundle-SymbolicName>com.allatori.eclipse;singleton:=true</Bundle-SymbolicName>
+              <Bundle-Version>9.9</Bundle-Version>
+              <Bundle-Vendor>Smardec Inc.</Bundle-Vendor>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

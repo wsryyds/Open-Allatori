@@ -1,0 +1,36 @@
+package com.allatori.bytecode.support;
+public class OptimizationStatistics {
+    public static int shortcutConditionalBranchTargetCount;
+    public static int value;
+    public static int collapsedLocalVariableInstructionRunCount;
+    public static int optimizedLocalVariableUsageCount;
+    public static int shortcutUnconditionalBranchTargetCount;
+    public static int valueItem;
+    public static int removedLocalStoreLoadPairCount;
+    public static int deduplicatedLargeReferenceLoadGroupCount;
+    public static int removedUnusedAssignmentLocalVariableCount;
+    public static int valueSource;
+    public static int valueTarget;
+    public static int deduplicatedReferenceLoadGroupCount;
+    public static int removedDuplicateFieldReadCount;
+    public static int removedUnusedLocalVariableCount;
+    public static int valueData;
+    public static int value2;
+    public static int instrumentedSwitchCount;
+    public static int value4;
+    public static int retargetedBranchTargetCount;
+    public static int value6;
+    public static int rewrittenStringBuilderAppendCount;
+    public static int value8;
+    public static int branchReplacedByReturnCount;
+    public static int mergedAndRemovedLocalVariableCount;
+    public static int optimizedIncrementInstructionCount;
+    public static int swappedLocalVariableSlotCount;
+    public static int value13;
+    public static int collapsedLongLocalVariableInstructionRunCount;
+    public static int value15;
+    public static int value16;
+    public static int deduplicatedConstantSequenceCount;
+    public static int removedSeparatedDuplicateConstantCount;
+    public static int value19;
+}

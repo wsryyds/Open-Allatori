@@ -1,0 +1,28 @@
+package com.allatori.bytecode.instruction.branch;
+
+import com.allatori.bytecode.model.*;
+import com.allatori.bytecode.visitor.*;
+import com.allatori.bytecode.model.BytecodeInstructionHandle;
+import com.allatori.bytecode.visitor.BytecodeInstructionVisitor;
+
+public class IfGreaterOrEqualInstruction extends ConditionalBranchInstruction {
+    @Override // com.allatori.bytecode.instruction.BytecodeInstruction
+    public void accept(BytecodeInstructionVisitor bytecodeInstructionVisitor) {
+        bytecodeInstructionVisitor.processOperandTypeCalculator(this);
+        bytecodeInstructionVisitor.printBranchInstruction(this);
+        bytecodeInstructionVisitor.processConditionalBranchInstruction(this);
+        bytecodeInstructionVisitor.processIfGreaterOrEqualInstruction(this);
+    }
+
+    @Override // com.allatori.bytecode.instruction.AbstractConditionalBranchInstruction
+    public ConditionalBranchInstruction getNegated() {
+        return new IfLessThanInstruction(this.branchTarget);
+    }
+
+    public IfGreaterOrEqualInstruction() {
+    }
+
+    public IfGreaterOrEqualInstruction(BytecodeInstructionHandle secondaryBytecodeInstructionHandle) {
+        super((short) 156, secondaryBytecodeInstructionHandle);
+    }
+}

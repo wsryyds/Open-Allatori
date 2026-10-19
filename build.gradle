@@ -1,0 +1,111 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.allatori'
+version = '9.9-rebuilt'
+
+// 构建产物留在项目内，目录自包含
+layout.buildDirectory = file('build/gradle')
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    stubs {
+        java {
+            srcDirs = ['stubs']
+        }
+    }
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+        compileClasspath += sourceSets.stubs.output
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'lib', include: ['*.jar'])
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+    options.compilerArgs += ['-nowarn', '-Xmaxerrs', '10000']
+}
+
+tasks.named('compileJava') {
+    dependsOn tasks.named('compileStubsJava')
+}
+
+application {
+    mainClass = 'com.allatori.Obfuscate'
+}
+
+tasks.withType(org.gradle.api.tasks.bundling.AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+jar {
+    archiveFileName = 'allatori.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes(
+            'Main-Class': 'com.allatori.Obfuscate',
+            'Implementation-Title': 'Allatori Java Obfuscator',
+            'Implementation-Vendor': 'Smardec Inc.',
+            'Implementation-Version': project.version,
+            'Implementation-URL': 'http://www.allatori.com',
+            'Bundle-ManifestVersion': '2',
+            'Bundle-Name': 'Allatori Builder',
+            'Bundle-SymbolicName': 'com.allatori.eclipse;singleton:=true',
+            'Bundle-Version': '9.9',
+            'Bundle-Vendor': 'Smardec Inc.'
+        )
+    }
+}
+
+tasks.register('smokeTest', JavaExec) {
+    group = 'verification'
+    description = '对 demo/smoke 执行一次真实混淆并检查输出'
+    dependsOn tasks.named('jar')
+    mainClass = 'com.allatori.Obfuscate'
+    classpath = files(tasks.named('jar').flatMap { it.archiveFile })
+
+    doFirst {
+        def smokeDir = file('build/smoke')
+        delete smokeDir
+        copy {
+            from 'demo/smoke'
+            into smokeDir
+        }
+        workingDir = smokeDir
+        args 'sd.xml'
+    }
+
+    doLast {
+        def smokeDir = file('build/smoke')
+        if (!new File(smokeDir, 'obf.jar').isFile()) {
+            throw new GradleException('smoke test did not produce obf.jar')
+        }
+        if (!new File(smokeDir, 'obfuscation-log.xml').isFile()) {
+            throw new GradleException('smoke test did not produce obfuscation-log.xml')
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('smokeTest')
+}

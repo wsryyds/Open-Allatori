@@ -1,0 +1,34 @@
+<config>
+    <input>
+        <jar in="TEST.jar" out="obf.jar"/>
+    </input>
+
+    <property name="log-file" value="obfuscation-log.xml"/>
+
+    <property name="skip-renaming" value="disable"/>
+    <property name="packages-naming" value="abc"/>
+    <property name="classes-naming" value="iii(16)"/>
+    <property name="methods-naming" value="iii(16)"/>
+    <property name="fields-naming" value="iii(16)"/>
+    <property name="randomize-names" value="enable"/>
+
+    <property name="control-flow-obfuscation" value="enable"/>
+    <property name="extensive-flow-obfuscation" value="maximum"/>
+
+    <property name="string-encryption" value="maximum"/>
+    <property name="string-encryption-type" value="strong"/>
+    <property name="string-encryption-version" value="v4-per-package"/>
+
+    <property name="local-variables-naming" value="optimize"/>
+    <property name="line-numbers" value="obfuscate"/>
+    <property name="member-reorder" value="random"/>
+    <property name="generics" value="remove"/>
+    <property name="inner-classes" value="remove"/>
+    <property name="throws-clause" value="remove"/>
+    <property name="synthetize-fields" value="enable"/>
+    <property name="synthetize-methods" value="enable"/>
+    <property name="finalize" value="enable"/>
+
+    <property name="update-resource-names" value="enable"/>
+    <property name="update-resource-contents" value="enable:UTF-8"/>
+</config>
